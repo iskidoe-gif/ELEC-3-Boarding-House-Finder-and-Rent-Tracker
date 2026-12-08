@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b3d">
+  <meta name="description" content="Get to know Balay: a student-focused boarding house finder. Explore room types and prepare for your next place near campus.">
+  <title>Balay — A place for your next chapter</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/welcome.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Balay home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Balay</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a><a href="#boarding-houses">Boarding houses</a><a href="#about">About</a><a class="nav-cta" href="#landlords">For landlords <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A LITTLE CLOSER TO CAMPUS. A LOT CLOSER TO HOME.</p>
+        <h1 id="hero-title">Find your home<br> away from <em>home.</em></h1>
+        <p class="hero-description">A shorter commute. A room that feels right. More space for the student life you came here for.</p>
+        <p class="hero-support">Get to know your options for living near campus, from your monthly budget to your everyday essentials.</p>
+        <div class="hero-actions"><a class="button" href="#boarding-houses">Explore room types <span aria-hidden="true">↗</span></a><a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">→</span></a></div>
+        <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span>Made with student life in mind.<br> <strong>Room for your next chapter.</strong></span></div>
+      </div>
+      <figure class="hero-visual">
+        <div class="hero-photo-frame">
+          <img class="hero-photo" src="/assets/welcome-room.jpg" alt="Sunlit bedroom in the Philippines with a wooden bed and large curtained windows" width="1400" height="1867" fetchpriority="high">
+          <div class="hero-photo-caption"><span>ROOM FOR YOUR NEXT CHAPTER</span><p>A place to rest.<br> A space to grow.</p></div>
+        </div>
+        <figcaption>Room inspiration only. Photo: <a href="https://www.pexels.com/photo/cozy-bedroom-interior-with-natural-light-37833409/" target="_blank" rel="noopener noreferrer">Kenneth Dave Asto / Pexels</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="benefits container" aria-label="What to look for in your next home">
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-7 13 7-13 7-13-7Zm5 4v8c5 4 11 4 16 0v-8M29 13v11"/></svg><div><h2>Closer to campus</h2><p>Less time on the road.<br> More time for what matters.</p></div></article>
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="20" rx="3"/><path d="M4 12h24M21 17h7v6h-7a3 3 0 0 1 0-6Z"/></svg><div><h2>Within your budget</h2><p>Know the rent. Plan for the extras.<br> Find your comfortable fit.</p></div></article>
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 14 12-10 12 10v14H4V14Z M12 28V17h8v11M22 5v5"/></svg><div><h2>Your everyday essentials</h2><p>From Wi-Fi to a quiet study spot,<br> make room for your routine.</p></div></article>
+    </section>
+
+    <section class="rooms-section section-space" id="boarding-houses" aria-labelledby="rooms-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">DIFFERENT SPACES. YOUR OWN PACE.</p><h2 id="rooms-title">What feels like home to you?</h2></div><p>A little privacy or a little company.<br> Start with the way you like to live.</p></div>
+        <div class="room-types">
+          <article><span class="room-number">01 /</span><img class="room-type-photo" src="/assets/private-room.jpg" alt="Single bed beside a desk in a softly lit room" width="720" height="480" loading="lazy" decoding="async"><h3>Private rooms</h3><p>Your own space to recharge, study, and settle into a routine.</p><span class="room-detail">A little more me-time</span></article>
+          <article><span class="room-number">02 /</span><img class="room-type-photo" src="/assets/shared-room.jpg" alt="Shared bedroom with a bunk bed and a separate single bed" width="720" height="480" loading="lazy" decoding="async"><h3>Shared rooms</h3><p>A room to share, with company for the everyday moments.</p><span class="room-detail">Better with a roommate</span></article>
+          <article><span class="room-number">03 /</span><img class="room-type-photo" src="/assets/studio-room.jpg" alt="Compact sleeping area with a study desk" width="720" height="480" loading="lazy" decoding="async"><h3>Studio units</h3><p>Room for an independent routine, all in one personal space.</p><span class="room-detail">Make yourself at home</span></article>
+          <article><span class="room-number">04 /</span><img class="room-type-photo" src="/assets/bedspace.jpg" alt="Wooden bunk bed in a bright shared room" width="720" height="480" loading="lazy" decoding="async"><h3>Bedspaces</h3><p>A practical place to rest, with shared spaces and essentials.</p><span class="room-detail">Simple, shared living</span></article>
+        </div>
+        <div class="availability-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p><strong>Getting ready to welcome you.</strong> Property listings aren’t available yet. Room types and stock photos are for inspiration, not available rentals.</p></div>
+      </div>
+    </section>
+
+    <section class="how-section container section-space" id="how-it-works" aria-labelledby="how-title">
+      <div class="how-intro"><p class="eyebrow">FROM LOOKING TO SETTLING IN</p><h2 id="how-title">A clearer path to<br> your next place.</h2><p>Finding a boarding house starts with knowing what you need. Here’s the journey Balay is being built around.</p><a class="text-link" href="#landlords">Have a place to share? <span aria-hidden="true">→</span></a></div>
+      <ol class="steps"><li><span>01</span><div><h3>Explore your options</h3><p>Think about your preferred room type, location, and the commute that works for you.</p></div></li><li><span>02</span><div><h3>Look at the everyday details</h3><p>Compare rent, included utilities, house rules, and amenities before choosing a place.</p></div></li><li><span>03</span><div><h3>Ask before you move</h3><p>Confirm availability, arrange a visit, and ask the landlord about deposits and rental terms.</p></div></li></ol>
+    </section>
+
+    <section class="landlord-section" id="landlords" aria-labelledby="landlord-title"><div class="container landlord-inner"><div><p class="eyebrow">FOR THE PEOPLE WHO MAKE ROOM</p><h2 id="landlord-title">A good space deserves<br> to be found.</h2><p>Help students picture life at your property with clear rent, useful room details, and the essentials that make it a home.</p></div><div class="landlord-guide"><h3>Prepare your property details</h3><ul><li>Clear, recent photos of the room</li><li>Monthly rent and any additional costs</li><li>Location, amenities, and house rules</li></ul><p>Landlord registration and publishing are not open yet.</p></div></div></section>
+
+    <section class="about-section container section-space" id="about" aria-labelledby="about-title"><p class="eyebrow">A MORE THOUGHTFUL START</p><h2 id="about-title">Student life has enough moving parts.<br> Finding your space should feel simpler.</h2><p>Balay is a student-focused Boarding House Finder and Rent Tracker project. We’re starting with a simple idea: clearer housing information helps students and landlords make better decisions.</p><span class="about-signoff">Near campus. Within reach. A place to belong.</span></section>
+  </main>
+  <footer><div class="container footer-main"><div><a class="brand" href="#home"><img src="/assets/mark.svg" width="32" height="32" alt=""><span>Balay</span></a><p>A thoughtful start to life near campus.</p></div><nav aria-label="Footer navigation"><a href="#boarding-houses">Room types</a><a href="#how-it-works">How it works</a><a href="#landlords">For landlords</a><a href="#about">About</a></nav></div><div class="container footer-bottom"><span>© <span id="year">2026</span> Balay</span><span>Boarding House Finder and Rent Tracker · CS-10</span></div></footer>
+</body>
+</html>

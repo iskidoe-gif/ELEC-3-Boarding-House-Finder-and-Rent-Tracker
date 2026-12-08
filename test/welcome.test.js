@@ -1,0 +1,38 @@
+import { describe, test, after, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { app } from '../src/app.js';
+
+describe('Welcome page HTTP delivery', () => {
+  let server;
+  let base;
+  before(async () => {
+    server = app.listen(0, '127.0.0.1');
+    await new Promise((resolve) => server.once('listening', resolve));
+    base = `http://127.0.0.1:${server.address().port}`;
+  });
+  after(() => new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve())));
+  test('serves the welcome page and local assets with correct media types', async () => {
+    const response = await fetch(base);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    assert.match(await response.text(), /Find your home/);
+    for (const [path, type] of [['/styles.css', 'text/css'], ['/welcome.js', 'javascript'], ['/assets/mark.svg', 'image/svg+xml']]) {
+      const asset = await fetch(`${base}${path}`);
+      assert.equal(asset.status, 200, path);
+      assert.ok(asset.headers.get('content-type').includes(type), path);
+    }
+  });
+  test('returns a clean 404 for unimplemented routes and private files', async () => {
+    for (const path of ['/login', '/api/listings', '/.env', '/src/app.js']) {
+      const response = await fetch(`${base}${path}`);
+      assert.equal(response.status, 404, path);
+      assert.deepEqual(await response.json(), { error: 'Page not found.' });
+    }
+  });
+  test('sends restrictive security headers without advertising the framework', async () => {
+    const response = await fetch(base);
+    assert.equal(response.headers.get('x-powered-by'), null);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+  });
+});

@@ -1,0 +1,127 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "viewport": 360,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "viewport": 375,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 393,
+      "scrollWidth": 393,
+      "viewport": 393,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 412,
+      "scrollWidth": 412,
+      "viewport": 412,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 820,
+      "scrollWidth": 820,
+      "viewport": 820,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "viewport": 1366,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    },
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "viewport": 1920,
+      "brokenImages": 0,
+      "anchorsMissingTargets": 0,
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "accessibility": {
+    "mobile": [],
+    "tablet": [],
+    "desktop": []
+  },
+  "interactions": [
+    "Mobile menu opens, Escape closes and restores focus, anchor navigation closes menu.",
+    "Reduced-motion preference disables smooth scrolling.",
+    "Navigation remains visible without JavaScript."
+  ]
+}
