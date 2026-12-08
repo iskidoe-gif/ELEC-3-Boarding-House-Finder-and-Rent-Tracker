@@ -22,6 +22,9 @@ app.get('/', (_req, res) => {
 app.get('/login', (_req, res) => {
   res.sendFile(fileURLToPath(new URL('../public/login.html', import.meta.url)));
 });
+app.get('/student/account', (_req, res) => {
+  res.sendFile(fileURLToPath(new URL('../public/student-account.html', import.meta.url)));
+});
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 app.use((_req, res) => res.status(404).json({ error: 'Page not found.' }));
 app.use((error, _req, res, _next) => {
