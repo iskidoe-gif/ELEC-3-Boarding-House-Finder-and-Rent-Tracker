@@ -40,6 +40,15 @@ describe('Welcome page HTTP delivery', () => {
     assert.match(html, /Log in to your account/);
     assert.match(html, /<a class="guest-link" href="\/">Continue as guest<\/a>/);
   });
+  test('serves the student account page', async () => {
+    const response = await fetch(`${base}/student/account`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    const html = await response.text();
+    assert.match(html, /My student account/);
+    assert.match(html, /id="logoutButton"/);
+    assert.match(html, /student-account\.js/);
+  });
   test('sends restrictive security headers without advertising the framework', async () => {
     const response = await fetch(base);
     assert.equal(response.headers.get('x-powered-by'), null);

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b3d">
+  <meta name="description" content="View your Balay student account details.">
+  <title>My student account | Balay</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/student-account.css">
+  <script src="/student-account.js" defer></script>
+</head>
+<body>
+  <header class="account-header">
+    <div class="account-container header-inner">
+      <a class="brand" href="/" aria-label="Balay home">
+        <img src="/assets/mark.svg" width="34" height="34" alt="">
+        <span>Balay</span>
+      </a>
+      <button class="logout-button" id="logoutButton" type="button" disabled>Log out</button>
+    </div>
+  </header>
+
+  <main class="account-container account-main" id="accountMain" aria-busy="true">
+    <p class="eyebrow">STUDENT ACCOUNT</p>
+    <h1>My account</h1>
+    <p class="intro">Your Balay account details.</p>
+
+    <p class="account-status" id="accountStatus" role="status" aria-live="polite">Loading your account…</p>
+    <p class="account-error" id="accountError" role="alert" hidden></p>
+
+    <div class="account-grid" id="accountContent" hidden>
+      <section class="profile-card" aria-labelledby="profileName">
+        <div class="avatar" id="profileAvatar" aria-hidden="true"></div>
+        <h2 id="profileName"></h2>
+        <p id="profileEmail"></p>
+        <span class="role-badge">Student</span>
+      </section>
+
+      <section class="details-card" aria-labelledby="detailsTitle">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">PROFILE</p>
+            <h2 id="detailsTitle">Account information</h2>
+          </div>
+        </div>
+        <dl class="details-list">
+          <div>
+            <dt>Full name</dt>
+            <dd id="detailName"></dd>
+          </div>
+          <div>
+            <dt>Email address</dt>
+            <dd id="detailEmail"></dd>
+          </div>
+          <div>
+            <dt>Account type</dt>
+            <dd>Student</dd>
+          </div>
+        </dl>
+        <p class="account-note">Your password is private and is never displayed here.</p>
+      </section>
+    </div>
+
+    <a class="home-link" href="/">Back to Balay home</a>
+  </main>
+</body>
+</html>

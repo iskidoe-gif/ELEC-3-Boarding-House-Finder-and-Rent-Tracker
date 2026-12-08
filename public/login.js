@@ -52,7 +52,7 @@ loginForm.addEventListener('submit', async (event) => {
     });
     sessionStorage.setItem('balayToken', result.token);
     sessionStorage.setItem('balayUser', JSON.stringify(result.user));
-    window.location.assign('/');
+    window.location.assign(result.user.role === 'tenant' ? '/student/account' : '/');
   } catch (error) {
     formError.textContent = error.message;
   } finally {

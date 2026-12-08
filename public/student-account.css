@@ -1,0 +1,279 @@
+:root {
+  --forest: #244b3d;
+  --dark: #203c30;
+  --paper: #faf9f5;
+  --ink: #252a27;
+  --muted: #5c655e;
+  --line: #e2e4df;
+  --pale: #ebefe8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #a65a25;
+  outline-offset: 4px;
+}
+
+.account-container {
+  width: min(1050px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.account-header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.header-inner {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--forest);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+}
+
+.logout-button {
+  min-height: 42px;
+  border: 1px solid var(--forest);
+  border-radius: 4px;
+  padding: 8px 16px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-button:hover:not(:disabled) {
+  border-color: var(--dark);
+  background: var(--dark);
+}
+
+.logout-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.account-main {
+  padding-block: 54px 72px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: var(--dark);
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.intro {
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.account-status {
+  color: var(--muted);
+}
+
+.account-error {
+  border: 1px solid #e3b8b2;
+  border-radius: 6px;
+  padding: 12px 16px;
+  background: #fff4f2;
+  color: #8b3028;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.profile-card,
+.details-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 22px;
+  text-align: center;
+}
+
+.avatar {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--forest);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.profile-card h2 {
+  margin-bottom: 4px;
+  font-size: 19px;
+}
+
+.profile-card p {
+  max-width: 100%;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.role-badge {
+  border-radius: 20px;
+  padding: 4px 12px;
+  background: var(--pale);
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.details-card {
+  padding: 26px 30px;
+}
+
+.card-heading h2 {
+  margin-bottom: 0;
+  color: var(--dark);
+  font-size: 21px;
+}
+
+.details-list {
+  margin: 22px 0 0;
+}
+
+.details-list > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.65fr) minmax(0, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.details-list dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.details-list dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account-note {
+  margin: 12px 0 0;
+  border-radius: 4px;
+  padding: 11px 13px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 26px;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .account-container {
+    width: calc(100% - 36px);
+  }
+
+  .account-main {
+    padding-block: 38px 52px;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .profile-card {
+    padding-block: 24px;
+  }
+
+  .details-card {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .details-list > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}

@@ -83,6 +83,45 @@ describe('role-based login', () => {
       const body = await response.json();
       assert.equal(body.user.role, 'tenant');
       assert.ok(body.token);
+
+      const accountResponse = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${body.token}` }
+      });
+      assert.equal(accountResponse.status, 200);
+      assert.equal((await accountResponse.json()).name, body.user.name);
+    });
+  });
+
+  test('requires a valid session to read the student account data', async () => {
+    await withServer(async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/api/auth/me`);
+      assert.equal(response.status, 401);
+    });
+  });
+
+  test('revokes a student session when logging out', async () => {
+    await withServer(async (baseUrl) => {
+      const loginResponse = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'tenant@balay.test',
+          password: 'tenant123',
+          role: 'tenant'
+        })
+      });
+      const { token } = await loginResponse.json();
+
+      const logoutResponse = await fetch(`${baseUrl}/api/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      assert.equal(logoutResponse.status, 204);
+
+      const accountResponse = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      assert.equal(accountResponse.status, 401);
     });
   });
 
