@@ -1,0 +1,113 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage listings · Balay</title>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/listings.css">
+<script src="/manage-listings.js" type="module">
+</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Balay</span></a>
+<nav aria-label="Main navigation"><a href="/boarding-houses">Boarding houses</a><a href="/manage-listings" aria-current="page">Manage listings</a><a href="/login">Account</a>
+</nav>
+</div>
+</header>
+<main class="container listing-main" id="main">
+<p class="eyebrow">YOUR PROPERTY, CLEARLY PRESENTED</p>
+<h1>Manage your listings.</h1>
+<p class="page-lead">Keep rental prices, available spaces, and everyday essentials up to date.</p>
+<p id="account-note" class="form-message" role="status">Checking your landlord account…</p>
+<div class="form-layout">
+<form id="listing-form" hidden>
+<p class="required-note">All fields are required unless marked optional.</p>
+<section class="form-section">
+<h2>Property information</h2>
+<label for="title">Boarding house name</label>
+<input id="title" name="title" required maxlength="255">
+<label for="description">Description</label>
+<textarea id="description" name="description" required maxlength="5000">
+</textarea>
+<div class="field-row">
+<div>
+<label for="monthly_rent">Monthly rent (₱)</label>
+<input id="monthly_rent" name="monthly_rent" type="number" min="0.01" max="99999999.99" step="0.01" required>
+</div>
+<div>
+<label for="room_type">Room type</label>
+<select id="room_type" name="room_type" required>
+</select>
+</div>
+</div>
+<label for="available_spaces">Available rooms or bedspaces</label>
+<input id="available_spaces" name="available_spaces" type="number" min="0" max="10000" step="1" required value="1">
+<label class="check-label">
+<input type="checkbox" name="is_available" checked>Available for rent</label>
+</section>
+<section class="form-section">
+<h2>Location</h2>
+<label for="address">Street and property address</label>
+<input id="address" name="address" required maxlength="500">
+<div class="field-row">
+<div>
+<label for="barangay">Barangay</label>
+<input id="barangay" name="barangay" required maxlength="150">
+</div>
+<div>
+<label for="city">Municipality or city</label>
+<input id="city" name="city" required maxlength="150">
+</div>
+</div>
+<button type="button" id="locate" class="text-link">Find this address</button>
+<div id="address-results" aria-live="polite">
+</div>
+<p class="required-note">Choose the correct result, then confirm or adjust its coordinates.</p>
+<div class="field-row">
+<div>
+<label for="latitude">Latitude</label>
+<input id="latitude" name="latitude" type="number" min="-90" max="90" step="any" required>
+</div>
+<div>
+<label for="longitude">Longitude</label>
+<input id="longitude" name="longitude" type="number" min="-180" max="180" step="any" required>
+</div>
+</div>
+</section>
+<section class="form-section">
+<h2>Amenities</h2>
+<div id="amenities" class="check-options">
+</div>
+</section>
+<section class="form-section">
+<h2>Room images <small>(optional)</small>
+</h2>
+<p class="required-note">Upload actual property photos or select illustrative room images below. Up to eight images per listing.</p>
+<label for="photo-upload">Upload property photo (JPEG, PNG or WebP, up to 5 MB)</label>
+<input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp">
+<button type="button" id="upload-photo" class="text-link">Upload photo</button>
+<p id="upload-status" role="status">
+</p>
+<div id="images">
+</div>
+</section>
+<p id="form-message" class="form-message" role="status">
+</p>
+<div class="form-actions">
+<button type="submit" class="button" id="save">Publish listing</button>
+<button type="button" id="clear-listing" class="text-link">Clear form</button>
+</div>
+</form>
+<aside>
+<h2>Your listings</h2>
+<button class="text-link" id="refresh" type="button">Refresh</button>
+<p id="own-status" role="status">
+</p>
+<div id="own-listings">
+</div>
+</aside>
+</div>
+</main>
+</body></html>

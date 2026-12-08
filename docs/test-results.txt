@@ -1,13 +1,42 @@
+▶ role-based login
+  ✔ registers a landlord, starts a session, and rejects duplicate email (155.7796ms)
+  ✔ rejects invalid registration data (12.2327ms)
+  ✔ logs in a tenant and returns a session token (44.775ms)
+  ✔ rejects invalid credentials (39.5601ms)
+  ✔ validates required login fields (4.2492ms)
+  ✔ prevents a tenant from opening the landlord dashboard (38.3341ms)
+  ✔ logs in a landlord and protects the tenant dashboard (57.0185ms)
+✔ role-based login (354.0911ms)
+✔ image processing accepts JPEG, PNG and WebP and emits a resized JPEG without metadata (196.4694ms)
+✔ image processing rejects malformed, oversized and SVG input (5.5513ms)
+﹣ isolated MySQL REST lifecycle, owner restrictions and photo uploads (1.0678ms) # SKIP
+▶ Listing validation
+  ✔ normalizes valid content, currency and duplicate amenities (2.1444ms)
+  ✔ accepts boundaries and unavailable zero-space rooms (0.3566ms)
+  ✔ rejects invalid prices, required fields, coordinates, counts and images (0.9879ms)
+✔ Listing validation (4.7927ms)
+▶ Listing REST endpoints with real auth middleware
+  ✔ create, retrieve, update, archive and not-found flow (131.1577ms)
+  ✔ requires landlord auth and validates data before persistence (78.4005ms)
+  ✔ repository refuses a different owner and unmatched auth account (1.1525ms)
+✔ Listing REST endpoints with real auth middleware (231.9629ms)
+▶ Location service with mocked external requests
+  ✔ maps geocoding results and caches repeated queries (5.0314ms)
+  ✔ returns driving distance, including a valid zero distance (0.8884ms)
+  ✔ deduplicates concurrent lookups and rejects unsuccessful route responses (2.609ms)
+  ✔ handles HTTP failures, timeouts, invalid JSON structures and invalid coordinates (34.4229ms)
+✔ Location service with mocked external requests (43.5574ms)
 ▶ Welcome page HTTP delivery
-  ✔ serves the welcome page and local assets with correct media types (91.6981ms)
-  ✔ returns a clean 404 for unimplemented routes and private files (59.7578ms)
-  ✔ sends restrictive security headers without advertising the framework (16.2835ms)
-✔ Welcome page HTTP delivery (192.2236ms)
-ℹ tests 3
-ℹ suites 1
-ℹ pass 3
+  ✔ serves the welcome page and local assets with correct media types (80.0073ms)
+  ✔ returns a clean 404 for unimplemented routes and private files (24.8013ms)
+  ✔ serves the role-based login page at /login (20.8751ms)
+  ✔ sends restrictive security headers without advertising the framework (3.9257ms)
+✔ Welcome page HTTP delivery (153.9068ms)
+ℹ tests 24
+ℹ suites 5
+ℹ pass 23
 ℹ fail 0
 ℹ cancelled 0
-ℹ skipped 0
+ℹ skipped 1
 ℹ todo 0
-ℹ duration_ms 686.1963
+ℹ duration_ms 1166.4191

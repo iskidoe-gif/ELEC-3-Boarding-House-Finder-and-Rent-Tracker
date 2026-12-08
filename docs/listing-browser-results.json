@@ -1,0 +1,186 @@
+{
+  "viewports": [
+    {
+      "path": "/boarding-houses",
+      "width": 320,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 320,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 360,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 360,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 375,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 375,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 390,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 390,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 393,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 393,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 412,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 412,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 430,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 430,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 768,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 768,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 820,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 820,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1024,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1024,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1280,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1280,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1366,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1366,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1440,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1440,
+      "result": "pass"
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1920,
+      "result": "pass"
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1920,
+      "result": "pass"
+    }
+  ],
+  "accessibility": [
+    {
+      "path": "/boarding-houses/details",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/manage-listings",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 820,
+      "violations": []
+    },
+    {
+      "path": "/manage-listings",
+      "width": 820,
+      "violations": []
+    },
+    {
+      "path": "/boarding-houses",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "path": "/manage-listings",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "workflow": [
+    "Choose a school from the details overlay, return to the same property with driving distance, keep Back fixed while scrolling, and close with Back or Escape; all work with focus/scroll restoration and mocked providers.",
+    "Unauthenticated access is blocked; landlord upload, publish, edit, retained image selection and archive succeed against isolated MySQL."
+  ],
+  "errors": []
+}

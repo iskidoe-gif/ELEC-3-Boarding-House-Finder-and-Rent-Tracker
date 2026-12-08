@@ -1,0 +1,58 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding houses · Balay</title>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/listings.css">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<script src="/vendor/leaflet/leaflet.js" defer>
+</script>
+<script src="/listings.js" type="module">
+</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner"><a class="brand" href="/"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Balay</span></a>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/boarding-houses" aria-current="page">Boarding houses</a><a href="/manage-listings">Manage listings</a><a href="/login">Sign in</a>
+</nav>
+</div>
+</header>
+<main id="main" class="container listing-main">
+<p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+<h1>Find a place that fits.</h1>
+<p class="page-lead">Compare monthly rent, room details, and the essentials for your everyday life.</p>
+<section class="school-panel" aria-labelledby="school-title">
+<div>
+<h2 id="school-title">Where will you study?</h2>
+<p>Choose your school or campus to check driving distance from a property.</p>
+</div>
+<form id="school-form">
+<label for="school-query">School or campus name</label>
+<div class="input-action">
+<input id="school-query" required minlength="3" maxlength="200" placeholder="School name and municipality">
+<button class="button" type="submit">Find school</button>
+</div>
+</form>
+<div id="school-results" aria-live="polite">
+</div>
+<p id="selected-school" role="status">No school selected.</p><small>Location data © OpenStreetMap contributors. Confirm the campus address before selecting.</small>
+</section>
+<div class="list-heading">
+<h2>Boarding houses</h2>
+<button type="button" id="reload" class="text-link">Refresh listings</button>
+</div>
+<p id="listing-status" role="status">Loading boarding houses…</p>
+<div id="listing-grid" class="listing-grid">
+</div>
+<dialog id="listing-detail" class="listing-detail" aria-label="Property details">
+<div id="detail-header" class="detail-dialog-header"></div>
+<div id="detail-content" class="detail-dialog-content"></div>
+</dialog>
+</main>
+<footer>
+<div class="container footer-bottom"><span>Balay · A place for your next chapter</span><a href="/">Back to home</a>
+</div>
+</footer>
+</body></html>
