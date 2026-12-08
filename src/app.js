@@ -16,6 +16,9 @@ app.use((_req, res, next) => {
 app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api/dashboard', dashboardRouter);
+app.get('/', (_req, res) => {
+  res.sendFile(fileURLToPath(new URL('../public/index.html', import.meta.url)));
+});
 app.get('/login', (_req, res) => {
   res.sendFile(fileURLToPath(new URL('../public/login.html', import.meta.url)));
 });

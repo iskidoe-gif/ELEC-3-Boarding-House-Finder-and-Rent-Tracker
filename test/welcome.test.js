@@ -17,6 +17,7 @@ describe('Welcome page HTTP delivery', () => {
     assert.match(response.headers.get('content-type'), /text\/html/);
     const html = await response.text();
     assert.match(html, /Find your home/);
+    assert.doesNotMatch(html, /Log in to your account/);
     assert.match(html, /class="nav-cta" href="\/login">Log in/);
     for (const [path, type] of [['/styles.css', 'text/css'], ['/welcome.js', 'javascript'], ['/assets/mark.svg', 'image/svg+xml']]) {
       const asset = await fetch(`${base}${path}`);
@@ -35,7 +36,9 @@ describe('Welcome page HTTP delivery', () => {
     const response = await fetch(`${base}/login`);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /text\/html/);
-    assert.match(await response.text(), /Log in to your account/);
+    const html = await response.text();
+    assert.match(html, /Log in to your account/);
+    assert.match(html, /<a class="guest-link" href="\/">Continue as guest<\/a>/);
   });
   test('sends restrictive security headers without advertising the framework', async () => {
     const response = await fetch(base);

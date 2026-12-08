@@ -325,6 +325,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .login-button:disabled { cursor: wait; opacity: 0.72; }
 .login-button span:last-child { font-size: 18px; }
 
+.guest-link {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guest-link:hover {
+  border-color: var(--forest);
+  background: #f4f7f2;
+}
+
+.guest-link:focus-visible {
+  outline: 3px solid var(--forest-light);
+  outline-offset: 3px;
+}
+
 .demo-note {
   margin: 16px 0 0;
   color: var(--muted);
