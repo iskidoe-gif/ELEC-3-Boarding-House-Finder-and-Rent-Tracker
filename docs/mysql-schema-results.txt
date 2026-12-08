@@ -1,0 +1,6 @@
+MySQL version: 8.0.45
+PASS: fresh import creates six tables and two invoker-security views.
+PASS: reapplying the schema preserves existing fixture records.
+PASS: nine invalid writes rejected with the expected constraint error codes.
+PASS: partial, overdue, future, paid, overpaid and due-today balances; ended tenancies excluded from overdue.
+Temporary MySQL server stopped; temporary database files removed.
