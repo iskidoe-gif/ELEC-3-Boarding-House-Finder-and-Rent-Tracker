@@ -23,11 +23,17 @@ describe('Welcome page HTTP delivery', () => {
     }
   });
   test('returns a clean 404 for unimplemented routes and private files', async () => {
-    for (const path of ['/login', '/api/listings', '/.env', '/src/app.js']) {
+    for (const path of ['/api/listings', '/.env', '/src/app.js']) {
       const response = await fetch(`${base}${path}`);
       assert.equal(response.status, 404, path);
       assert.deepEqual(await response.json(), { error: 'Page not found.' });
     }
+  });
+  test('serves the role-based login page at /login', async () => {
+    const response = await fetch(`${base}/login`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    assert.match(await response.text(), /Sign in to your account/);
   });
   test('sends restrictive security headers without advertising the framework', async () => {
     const response = await fetch(base);

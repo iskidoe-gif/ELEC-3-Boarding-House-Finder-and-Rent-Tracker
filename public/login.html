@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#244b3d">
+  <title>Balay | Sign in</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="login-page" id="loginPage">
+    <section class="brand-panel" aria-label="About Balay">
+      <a class="brand" href="/" aria-label="Balay home">
+        <span class="brand-mark">B</span>
+        <span>Balay</span>
+      </a>
+
+      <div class="brand-copy">
+        <p class="eyebrow">BOARDING HOUSE FINDER</p>
+        <h1>Find a place that feels <em>like home.</em></h1>
+        <p>Discover reliable boarding houses near campus, manage rentals, and keep every payment in one place.</p>
+      </div>
+
+      <div class="brand-footer">
+        <div class="mini-avatars" aria-hidden="true">
+          <span>AS</span><span>MG</span><span>JR</span>
+        </div>
+        <p>Trusted by <strong>1,200+ tenants</strong><br>and property owners</p>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand">
+          <span class="brand-mark">B</span>
+          <span>Balay</span>
+        </div>
+
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <p class="form-subtitle">Choose the role you want to use.</p>
+
+        <form id="loginForm" novalidate>
+          <fieldset class="role-picker">
+            <legend>Select account type</legend>
+            <label class="role-option">
+              <input type="radio" name="role" value="tenant" checked>
+              <span class="role-icon" aria-hidden="true">⌂</span>
+              <span>
+                <strong>Tenant</strong>
+                <small>Find and manage rentals</small>
+              </span>
+              <span class="role-check" aria-hidden="true">✓</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="landlord">
+              <span class="role-icon" aria-hidden="true">▦</span>
+              <span>
+                <strong>Landlord</strong>
+                <small>Manage properties and tenants</small>
+              </span>
+              <span class="role-check" aria-hidden="true">✓</span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>Email address</span>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <span class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button id="passwordToggle" type="button" aria-label="Show password">◉</button>
+            </span>
+          </label>
+
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotPassword">Forgot password?</a>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="login-button" id="loginButton" type="submit">
+            <span>Sign in</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="demo-note">
+          Demo tenant: <button type="button" data-demo="tenant">tenant@balay.test / tenant123</button><br>
+          Demo landlord: <button type="button" data-demo="landlord">landlord@balay.test / landlord123</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <main class="dashboard" id="dashboard" hidden>
+    <header class="dashboard-header">
+      <a class="brand dark-brand" href="/">
+        <span class="brand-mark">B</span>
+        <span>Balay</span>
+      </a>
+      <div class="user-menu">
+        <div class="avatar" id="avatar">AS</div>
+        <div>
+          <strong id="userName">Alex Santos</strong>
+          <span id="userRole">Tenant</span>
+        </div>
+        <button id="logoutButton" type="button">Log out</button>
+      </div>
+    </header>
+    <section class="dashboard-content">
+      <p class="eyebrow" id="dashboardEyebrow">TENANT ACCOUNT</p>
+      <h1 id="dashboardTitle">Tenant dashboard</h1>
+      <div class="dashboard-cards" id="dashboardCards"></div>
+    </section>
+  </main>
+
+  <script src="/login.js" type="module"></script>
+</body>
+</html>

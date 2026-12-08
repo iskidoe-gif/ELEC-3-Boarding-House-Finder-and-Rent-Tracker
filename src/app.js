@@ -1,5 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
+import authRouter from './routes/auth.js';
+import dashboardRouter from './routes/dashboard.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -11,9 +13,19 @@ app.use((_req, res, next) => {
   });
   next();
 });
+app.use(express.json());
+app.use('/api/auth', authRouter);
+app.use('/api/dashboard', dashboardRouter);
+app.get('/login', (_req, res) => {
+  res.sendFile(fileURLToPath(new URL('../public/login.html', import.meta.url)));
+});
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 app.use((_req, res) => res.status(404).json({ error: 'Page not found.' }));
 app.use((error, _req, res, _next) => {
   console.error(error.message);
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
+
+export function createApp() {
+  return app;
+}
