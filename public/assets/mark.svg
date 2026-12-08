@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#244b3d"/><path d="m9 19 11-9 11 9v12h-8v-9h-6v9H9V19Z" stroke="#faf9f5" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 10v5" stroke="#faf9f5" stroke-width="1.8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>Balay house monogram</title>
+  <rect width="40" height="40" rx="9" fill="#244b3d"/>
+  <path d="M8 18.5 20 8l12 10.5M11 16v15h18V16" stroke="#faf9f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 16.5h4a3 3 0 0 1 0 6h-4m0 0h4.5a3.25 3.25 0 0 1 0 6.5H17V16.5Z" stroke="#faf9f5" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M28 8.5v5" stroke="#c4d2b9" stroke-width="2" stroke-linecap="round"/>
+</svg>

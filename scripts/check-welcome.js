@@ -1,7 +1,6 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 // Run after npm start. Uses installed Chrome, or PLAYWRIGHT_CHROME_PATH.
@@ -9,8 +8,6 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
 });
-const output = resolve('docs/screenshots');
-await mkdir(output, { recursive: true });
 const report = { viewports: [], errors: [], accessibility: {}, interactions: [] };
 const context = await browser.newContext();
 const page = await context.newPage();
@@ -23,7 +20,7 @@ try {
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto('http://localhost:3000', { waitUntil: 'networkidle' });
-    // Visit lazy-loaded photographs before inspecting or capturing the full page.
+    // Visit each lazy-loaded image before checking the complete page.
     for (const image of await page.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate((element) => element.decode());
@@ -41,8 +38,6 @@ try {
     report.viewports.push({ width, ...layout, result: 'pass' });
     if ([390, 820, 1440].includes(width)) {
       const name = width === 390 ? 'mobile' : width === 820 ? 'tablet' : 'desktop';
-      await page.screenshot({ path: `${output}/welcome-${name}.png`, fullPage: true });
-      await page.screenshot({ path: `${output}/welcome-${name}-viewport.png` });
       const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       report.accessibility[name] = audit.violations.map(({ id, impact, nodes }) => ({ id, impact, elements: nodes.map((node) => node.target) }));
     }

@@ -24,7 +24,7 @@ An optional `.env` may set `PORT=3000`; `.env.example` documents the setting. Th
 
 Includes responsive navigation, a split hero, three housing considerations, informational room types, a student housing guide, landlord preparation guidance, an about section, and a footer. All links point to existing sections. Registration and sign-in links will be integrated when the authentication module exists.
 
-The hero and room-type sections use locally saved Pexels stock photographs for inspiration only. They do not represent available rentals. The hero source is located in the Philippines; the other photos are general room references, not verified Philippine properties. Source links and license details are in `docs/photo-credits.md`. There are no sample property records.
+The hero and room-type sections use locally saved room inspiration images. These do not represent available rentals or actual property records.
 
 The green/off-white palette uses system sans-serif fonts and local assets. Accessibility includes a skip link, visible focus, semantic landmarks, a keyboard-operable mobile menu, reduced-motion support, and navigation that stays usable without JavaScript.
 
@@ -35,12 +35,11 @@ The green/off-white palette uses system sans-serif fonts and local assets. Acces
 | `public/index.html` | Welcome content, navigation and room photography |
 | `public/styles.css` | Responsive styling |
 | `public/welcome.js` | Mobile navigation and current year |
-| `public/assets/mark.svg` | Temporary brand mark |
+| `public/assets/mark.svg` | Balay brand mark |
 | `src/app.js` | Express static delivery, security headers and error responses |
 | `src/server.js` | Starts the server using `PORT` |
 | `test/welcome.test.js` | HTTP delivery, private-file handling and security checks |
-| `scripts/check-welcome.js` | Browser layout, accessibility and menu checks; captures screenshots |
-| `docs/screenshots/` | Actual desktop, tablet and mobile renders |
+| `scripts/check-welcome.js` | Browser layout, accessibility and menu checks |
 | `docs/test-results.txt` | Genuine Node test output |
 | `docs/browser-results.json` | Browser verification results |
 
@@ -53,8 +52,6 @@ node scripts/check-welcome.js
 ```
 
 Browser checks use installed Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another Chrome installation. The script checks all 14 requested viewport widths, image loading, section links, mobile menu behavior, Escape/focus handling, reduced motion, no-JavaScript navigation, browser errors, and axe accessibility rules at desktop/tablet/mobile sizes. Automated accessibility checks do not replace manual review or testing on physical devices.
-
-Previews: [desktop](docs/screenshots/welcome-desktop.png), [tablet](docs/screenshots/welcome-tablet.png), [mobile](docs/screenshots/welcome-mobile.png).
 
 The complete group's 16-section course README, architecture page, REST API documentation, database seeds, course-topic mapping, and deployment documentation remain to be integrated with the corresponding implemented modules. This welcome-only README does not claim that the complete course system is finished.
 
