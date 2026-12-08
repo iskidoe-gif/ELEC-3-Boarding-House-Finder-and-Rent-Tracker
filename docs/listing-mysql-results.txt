@@ -1,0 +1,17 @@
+Monthly rent must be greater than zero, with at most two decimal places.
+You can only change your own listings.
+You can only archive your own listings.
+You may only attach your own uploaded photos.
+Use a valid, non-animated JPEG, PNG or WebP image under 24 megapixels.
+Listing not found.
+✔ isolated MySQL REST lifecycle, owner restrictions and photo uploads (345.7897ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1005.0385
+
+Isolated test database removed. Shared database records were not changed.

@@ -26,7 +26,7 @@ describe('Welcome page HTTP delivery', () => {
     }
   });
   test('returns a clean 404 for unimplemented routes and private files', async () => {
-    for (const path of ['/api/listings', '/.env', '/src/app.js']) {
+    for (const path of ['/api/not-implemented', '/.env', '/src/app.js']) {
       const response = await fetch(`${base}${path}`);
       assert.equal(response.status, 404, path);
       assert.deepEqual(await response.json(), { error: 'Page not found.' });
