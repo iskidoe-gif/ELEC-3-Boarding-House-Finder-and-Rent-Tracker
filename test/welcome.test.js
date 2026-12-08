@@ -45,9 +45,13 @@ describe('Welcome page HTTP delivery', () => {
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /text\/html/);
     const html = await response.text();
-    assert.match(html, /My student account/);
+    assert.match(html, /Student dashboard/);
     assert.match(html, /id="logoutButton"/);
     assert.match(html, /student-account\.js/);
+    assert.match(html, /DEMO DATA/);
+    for (const section of ['Available boarding houses', 'Recent inquiries', 'Current rental information', 'Upcoming rent due dates', 'Payment history']) {
+      assert.match(html, new RegExp(section));
+    }
   });
   test('sends restrictive security headers without advertising the framework', async () => {
     const response = await fetch(base);
