@@ -58,6 +58,7 @@ async function loadAccount() {
     document.querySelector('#profileAvatar').textContent = initials;
     document.querySelector('#profileName').textContent = name;
     document.querySelector('#profileEmail').textContent = user.email;
+    document.querySelector('#welcomeName').textContent = name.split(/\s+/)[0];
     document.querySelector('#detailName').textContent = name;
     document.querySelector('#detailEmail').textContent = user.email;
     accountContent.hidden = false;

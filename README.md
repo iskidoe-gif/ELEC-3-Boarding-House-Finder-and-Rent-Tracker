@@ -2,7 +2,7 @@
 
 CS-10 · ELEC3 · Welcome page preview. Balay is the selected project brand.
 
-The repository currently implements the public welcome page only. No listing management, authentication, search, messaging, rent records, payments, database, or external API has been implemented in this phase.
+The app includes a public welcome page, demo role-based registration and sign-in, and a student dashboard. Dashboard listings, inquiries, rental details, due dates, and payment history are sample content only; they are not real listings or financial records.
 
 ## Run locally
 
@@ -22,11 +22,24 @@ An optional `.env` may set `PORT=3000`; `.env.example` documents the setting. Th
 
 ## Welcome page
 
-Includes responsive navigation, a split hero, three housing considerations, informational room types, a student housing guide, landlord preparation guidance, an about section, and a footer. All links point to existing sections. Registration and sign-in links will be integrated when the authentication module exists.
+Includes responsive navigation, a split hero, three housing considerations, informational room types, a student housing guide, landlord preparation guidance, an about section, and a footer. Sign-in links open the demo authentication page; guests can continue to the public page.
 
 The hero and room-type sections use locally saved room inspiration images. These do not represent available rentals or actual property records.
 
 The green/off-white palette uses system sans-serif fonts and local assets. Accessibility includes a skip link, visible focus, semantic landmarks, a keyboard-operable mobile menu, reduced-motion support, and navigation that stays usable without JavaScript.
+
+## Demo sign-in and student dashboard
+
+The login page supports student and landlord demo accounts. The student account opens a dashboard with sample boarding houses, recent inquiries, current rental information, upcoming rent due dates, and payment history. A demo-data notice appears above these modules; none of those records are connected to a database.
+
+Demo credentials:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Student | `tenant@balay.test` | `tenant123` |
+| Landlord | `landlord@balay.test` | `landlord123` |
+
+Authentication users and sessions are held in memory for this prototype. Newly registered accounts and active sessions are lost when the server restarts; this is not production authentication or persistent storage.
 
 ## Files
 
@@ -35,10 +48,20 @@ The green/off-white palette uses system sans-serif fonts and local assets. Acces
 | `public/index.html` | Welcome content, navigation and room photography |
 | `public/styles.css` | Responsive styling |
 | `public/welcome.js` | Mobile navigation and current year |
+| `public/login.html` | Role-based login and registration form |
+| `public/login.js` | Login, registration and guest navigation |
+| `public/login.css` | Responsive authentication styling |
+| `public/student-account.html` | Student account and dashboard modules |
+| `public/student-account.js` | Loads the signed-in student and handles logout |
+| `public/student-account.css` | Student dashboard styling |
 | `public/assets/mark.svg` | Balay brand mark |
-| `src/app.js` | Express static delivery, security headers and error responses |
+| `src/app.js` | Page routes, auth APIs, static delivery and security headers |
+| `src/routes/auth.js` | Registration, login, session lookup and logout endpoints |
+| `src/routes/dashboard.js` | Role-protected dashboard API endpoints |
+| `src/services/auth.js` | Demo users, password verification and in-memory sessions |
 | `src/server.js` | Starts the server using `PORT` |
-| `test/welcome.test.js` | HTTP delivery, private-file handling and security checks |
+| `test/welcome.test.js` | Page delivery, account routes, and security checks |
+| `test/auth.test.js` | Registration, login, session and role authorization tests |
 | `scripts/check-welcome.js` | Browser layout, accessibility and menu checks |
 | `docs/test-results.txt` | Genuine Node test output |
 | `docs/browser-results.json` | Browser verification results |
@@ -53,8 +76,8 @@ node scripts/check-welcome.js
 
 Browser checks use installed Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another Chrome installation. The script checks all 14 requested viewport widths, image loading, section links, mobile menu behavior, Escape/focus handling, reduced motion, no-JavaScript navigation, browser errors, and axe accessibility rules at desktop/tablet/mobile sizes. Automated accessibility checks do not replace manual review or testing on physical devices.
 
-The complete group's 16-section course README, architecture page, REST API documentation, database seeds, course-topic mapping, and deployment documentation remain to be integrated with the corresponding implemented modules. This welcome-only README does not claim that the complete course system is finished.
+The complete group's 16-section course README, architecture page, REST API documentation, database seeds, course-topic mapping, and deployment documentation remain to be integrated with the corresponding implemented modules. Real property listings, inquiries, rental records, and payment processing remain outside the current demo scope.
 
 ## Review status
 
-The user approved the Balay welcome page for integration into `main`. Commit message: `feat: implement responsive Balay welcome page`. Listing-module development and deployment remain outside this change.
+The current prototype includes the Balay welcome page, demo authentication flow, and sample student dashboard. Persistent storage, live listings, and production deployment remain outside this change.
