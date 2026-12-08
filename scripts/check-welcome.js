@@ -63,6 +63,30 @@ try {
   report.interactions.push('Navigation remains visible without JavaScript.');
   await noJs.close();
 
+  await page.goto('http://localhost:3000/login');
+  await page.getByRole('button', { name: /tenant@balay\.test/ }).click();
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.waitForURL('http://localhost:3000/');
+  assert.ok(await page.getByRole('heading', { name: /Find your home/ }).isVisible());
+  report.interactions.push('Successful tenant login redirects to the Balay welcome page.');
+
+  await page.goto('http://localhost:3000/login');
+  assert.ok(await page.getByRole('heading', { name: 'Log in to your account' }).isVisible());
+  assert.equal(await page.locator('#nameField').isVisible(), false);
+  report.interactions.push('Opening the login page with an existing session does not redirect-loop.');
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  assert.equal(await page.locator('#nameField').isVisible(), true);
+  await page.getByLabel('Full name').fill('Browser Test Landlord');
+  await page.getByLabel('Email address').fill(`browser-${Date.now()}@balay.test`);
+  await page.locator('#password').fill('browser-test-pass');
+  await page.locator('input[name="role"][value="landlord"]').check();
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForURL('http://localhost:3000/');
+  assert.equal(await page.evaluate(() => JSON.parse(sessionStorage.getItem('balayUser')).role), 'landlord');
+  report.interactions.push('New landlord registration creates a session and redirects to the welcome page.');
+
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors));
   assert.equal(Object.values(report.accessibility).flat().length, 0, JSON.stringify(report.accessibility));
   console.log(JSON.stringify(report, null, 2));

@@ -17,6 +17,56 @@ async function withServer(callback) {
 }
 
 describe('role-based login', () => {
+  test('registers a landlord, starts a session, and rejects duplicate email', async () => {
+    await withServer(async (baseUrl) => {
+      const request = () => fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Taylor Landlord',
+          email: 'new-landlord@balay.test',
+          password: 'securepass123',
+          role: 'landlord'
+        })
+      });
+
+      const response = await request();
+      assert.equal(response.status, 201);
+      const body = await response.json();
+      assert.equal(body.user.role, 'landlord');
+      assert.equal(body.user.email, 'new-landlord@balay.test');
+      assert.ok(body.token);
+      assert.equal('passwordHash' in body.user, false);
+
+      const duplicateResponse = await request();
+      assert.equal(duplicateResponse.status, 409);
+
+      const dashboardResponse = await fetch(`${baseUrl}/api/dashboard/landlord`, {
+        headers: { Authorization: `Bearer ${body.token}` }
+      });
+      assert.equal(dashboardResponse.status, 200);
+    });
+  });
+
+  test('rejects invalid registration data', async () => {
+    await withServer(async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'A',
+          email: 'not-an-email',
+          password: 'short',
+          role: 'admin'
+        })
+      });
+
+      assert.equal(response.status, 400);
+      const body = await response.json();
+      assert.match(body.error, /valid role/i);
+    });
+  });
+
   test('logs in a tenant and returns a session token', async () => {
     await withServer(async (baseUrl) => {
       const response = await fetch(`${baseUrl}/api/auth/login`, {

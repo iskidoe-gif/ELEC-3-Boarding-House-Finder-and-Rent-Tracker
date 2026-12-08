@@ -22,6 +22,30 @@ export function authenticate(email, password, role) {
 
   if (!user || !verifyPassword(password, user.passwordHash)) return null;
 
+  return createSession(user);
+}
+
+export function registerUser({ name, email, password, role }) {
+  const normalizedEmail = String(email).trim().toLowerCase();
+  if (users.some((candidate) => candidate.email === normalizedEmail)) {
+    return null;
+  }
+
+  const salt = crypto.randomBytes(16).toString('hex');
+  const passwordHash = crypto.scryptSync(password, salt, 64).toString('hex');
+  const user = {
+    id: Math.max(0, ...users.map((candidate) => candidate.id)) + 1,
+    name: String(name).trim(),
+    email: normalizedEmail,
+    role,
+    passwordHash: `scrypt$${salt}$${passwordHash}`
+  };
+  users.push(user);
+
+  return createSession(user);
+}
+
+function createSession(user) {
   const token = crypto.randomBytes(32).toString('hex');
   sessions.set(token, { userId: user.id, role: user.role });
   return { token, user: publicUser(user) };

@@ -122,6 +122,9 @@
   "interactions": [
     "Mobile menu opens, Escape closes and restores focus, anchor navigation closes menu.",
     "Reduced-motion preference disables smooth scrolling.",
-    "Navigation remains visible without JavaScript."
+    "Navigation remains visible without JavaScript.",
+    "Successful tenant login redirects to the Balay welcome page.",
+    "Opening the login page with an existing session does not redirect-loop.",
+    "New landlord registration creates a session and redirects to the welcome page."
   ]
 }

@@ -37,11 +37,16 @@
           <span>Balay</span>
         </div>
 
-        <p class="eyebrow">WELCOME BACK</p>
-        <h2>Sign in to your account</h2>
-        <p class="form-subtitle">Choose the role you want to use.</p>
+        <p class="eyebrow" id="formEyebrow">WELCOME BACK</p>
+        <h2 id="formTitle">Log in to your account</h2>
+        <p class="form-subtitle" id="formSubtitle">Choose the role you want to use.</p>
 
         <form id="loginForm" novalidate>
+          <label class="field" id="nameField" hidden>
+            <span>Full name</span>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80">
+          </label>
+
           <fieldset class="role-picker">
             <legend>Select account type</legend>
             <label class="role-option">
@@ -77,7 +82,7 @@
             </span>
           </label>
 
-          <div class="form-options">
+          <div class="form-options" id="formOptions">
             <label class="remember">
               <input type="checkbox" name="remember">
               <span>Remember me</span>
@@ -87,38 +92,21 @@
 
           <p class="form-error" id="formError" role="alert"></p>
           <button class="login-button" id="loginButton" type="submit">
-            <span>Sign in</span>
+            <span>Log in</span>
             <span aria-hidden="true">→</span>
           </button>
         </form>
 
-        <p class="demo-note">
+        <p class="account-switch" id="accountSwitch">
+          <span id="switchText">New to Balay?</span>
+          <button type="button" id="modeToggle">Create an account</button>
+        </p>
+
+        <p class="demo-note" id="demoNote">
           Demo tenant: <button type="button" data-demo="tenant">tenant@balay.test / tenant123</button><br>
           Demo landlord: <button type="button" data-demo="landlord">landlord@balay.test / landlord123</button>
         </p>
       </div>
-    </section>
-  </main>
-
-  <main class="dashboard" id="dashboard" hidden>
-    <header class="dashboard-header">
-      <a class="brand dark-brand" href="/">
-        <span class="brand-mark">B</span>
-        <span>Balay</span>
-      </a>
-      <div class="user-menu">
-        <div class="avatar" id="avatar">AS</div>
-        <div>
-          <strong id="userName">Alex Santos</strong>
-          <span id="userRole">Tenant</span>
-        </div>
-        <button id="logoutButton" type="button">Log out</button>
-      </div>
-    </header>
-    <section class="dashboard-content">
-      <p class="eyebrow" id="dashboardEyebrow">TENANT ACCOUNT</p>
-      <h1 id="dashboardTitle">Tenant dashboard</h1>
-      <div class="dashboard-cards" id="dashboardCards"></div>
     </section>
   </main>
 

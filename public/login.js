@@ -1,8 +1,7 @@
-const loginPage = document.querySelector('#loginPage');
-const dashboard = document.querySelector('#dashboard');
 const loginForm = document.querySelector('#loginForm');
 const formError = document.querySelector('#formError');
 const loginButton = document.querySelector('#loginButton');
+let mode = 'login';
 
 async function api(path, options = {}) {
   const token = sessionStorage.getItem('balayToken');
@@ -22,32 +21,64 @@ loginForm.addEventListener('submit', async (event) => {
   formError.textContent = '';
 
   const formData = new FormData(loginForm);
+  const name = String(formData.get('name') ?? '').trim();
   const email = String(formData.get('email')).trim();
   const password = String(formData.get('password'));
   const role = String(formData.get('role'));
+
+  if (mode === 'register' && name.length < 2) {
+    formError.textContent = 'Enter your name (at least 2 characters).';
+    return;
+  }
 
   if (!email || !password) {
     formError.textContent = 'Enter both your email and password.';
     return;
   }
 
+  if (mode === 'register' && password.length < 8) {
+    formError.textContent = 'Use a password with at least 8 characters.';
+    return;
+  }
+
   loginButton.disabled = true;
-  loginButton.querySelector('span:first-child').textContent = 'Signing in...';
+  loginButton.querySelector('span:first-child').textContent =
+    mode === 'register' ? 'Creating account...' : 'Logging in...';
 
   try {
-    const result = await api('/api/auth/login', {
+    const result = await api(mode === 'register' ? '/api/auth/register' : '/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password, role })
+      body: JSON.stringify({ name, email, password, role })
     });
     sessionStorage.setItem('balayToken', result.token);
     sessionStorage.setItem('balayUser', JSON.stringify(result.user));
-    await showDashboard(result.user);
+    window.location.assign('/');
   } catch (error) {
     formError.textContent = error.message;
   } finally {
     loginButton.disabled = false;
-    loginButton.querySelector('span:first-child').textContent = 'Sign in';
+    loginButton.querySelector('span:first-child').textContent =
+      mode === 'register' ? 'Create account' : 'Log in';
   }
+});
+
+document.querySelector('#modeToggle').addEventListener('click', () => {
+  mode = mode === 'login' ? 'register' : 'login';
+  const isRegistering = mode === 'register';
+  document.querySelector('#formEyebrow').textContent = isRegistering ? 'JOIN BALAY' : 'WELCOME BACK';
+  document.querySelector('#formTitle').textContent = isRegistering ? 'Create your account' : 'Log in to your account';
+  document.querySelector('#formSubtitle').textContent = isRegistering
+    ? 'Choose your role and enter your details.'
+    : 'Choose the role you want to use.';
+  document.querySelector('#nameField').hidden = !isRegistering;
+  document.querySelector('#name').required = isRegistering;
+  document.querySelector('#password').autocomplete = isRegistering ? 'new-password' : 'current-password';
+  document.querySelector('#formOptions').hidden = isRegistering;
+  document.querySelector('#demoNote').hidden = isRegistering;
+  document.querySelector('#switchText').textContent = isRegistering ? 'Already have an account?' : 'New to Balay?';
+  document.querySelector('#modeToggle').textContent = isRegistering ? 'Log in' : 'Create an account';
+  loginButton.querySelector('span:first-child').textContent = isRegistering ? 'Create account' : 'Log in';
+  formError.textContent = '';
 });
 
 document.querySelector('#passwordToggle').addEventListener('click', (event) => {
@@ -72,47 +103,3 @@ document.querySelector('#forgotPassword').addEventListener('click', (event) => {
   formError.textContent = 'Password recovery will be available after account setup.';
 });
 
-document.querySelector('#logoutButton').addEventListener('click', async () => {
-  try {
-    await api('/api/auth/logout', { method: 'POST' });
-  } finally {
-    sessionStorage.removeItem('balayToken');
-    sessionStorage.removeItem('balayUser');
-    dashboard.hidden = true;
-    loginPage.hidden = false;
-  }
-});
-
-async function showDashboard(user) {
-  const endpoint = user.role === 'landlord' ? '/api/dashboard/landlord' : '/api/dashboard/tenant';
-  const data = await api(endpoint);
-  loginPage.hidden = true;
-  dashboard.hidden = false;
-  document.querySelector('#dashboardTitle').textContent = data.title;
-  document.querySelector('#dashboardEyebrow').textContent = `${user.role.toUpperCase()} ACCOUNT`;
-  document.querySelector('#userName').textContent = user.name;
-  document.querySelector('#userRole').textContent = user.role === 'landlord' ? 'Landlord' : 'Tenant';
-  document.querySelector('#avatar').textContent = user.name.split(' ').map((part) => part[0]).join('').slice(0, 2);
-
-  document.querySelector('#dashboardCards').innerHTML = data.cards.map((card) => `
-    <article class="dashboard-card">
-      <span>${card.label}</span>
-      <strong>${card.value}</strong>
-    </article>
-  `).join('');
-}
-
-async function restoreSession() {
-  const savedUser = sessionStorage.getItem('balayUser');
-  if (!savedUser) return;
-
-  try {
-    const user = await api('/api/auth/me');
-    await showDashboard(user);
-  } catch {
-    sessionStorage.removeItem('balayToken');
-    sessionStorage.removeItem('balayUser');
-  }
-}
-
-restoreSession();

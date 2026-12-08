@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -332,6 +333,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-align: center;
 }
 
+.account-switch {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.account-switch button {
+  border: 0;
+  padding: 0 0 0 4px;
+  background: transparent;
+  color: var(--forest);
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .demo-note button {
   border: 0;
   padding: 0;
@@ -341,23 +359,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
   text-decoration: underline;
 }
-
-.dashboard { min-height: 100vh; background: #f6f7f3; }
-.dashboard-header { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 38px; background: white; }
-.dark-brand { color: var(--forest); }
-.dark-brand .brand-mark { border-color: rgba(23,61,49,.16); background: #e9efe6; }
-.user-menu { display: flex; align-items: center; gap: 10px; }
-.avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #e2e9dc; color: var(--forest); font-size: 12px; font-weight: 800; }
-.user-menu strong, .user-menu span { display: block; }
-.user-menu strong { font-size: 13px; }
-.user-menu span { color: var(--muted); font-size: 11px; }
-.user-menu button { margin-left: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: white; cursor: pointer; }
-.dashboard-content { max-width: 1100px; margin: 0 auto; padding: 48px 38px; }
-.dashboard-content h1 { margin: 0 0 24px; font: 800 36px "Manrope", sans-serif; }
-.dashboard-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.dashboard-card { min-height: 150px; border: 1px solid var(--line); border-radius: 13px; padding: 22px; background: white; }
-.dashboard-card strong { display: block; margin-top: 36px; font: 800 28px "Manrope", sans-serif; }
-.dashboard-card span { color: var(--muted); font-size: 13px; }
 
 @media (max-width: 900px) {
   .login-page { grid-template-columns: 38% 62%; }
@@ -372,10 +373,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-brand { display: flex; align-items: center; gap: 9px; margin: 0 0 54px; color: var(--forest); font: 800 19px "Manrope", sans-serif; }
   .mobile-brand .brand-mark { border-color: rgba(23,61,49,.12); background: #edf2ea; }
   .form-wrap h2 { font-size: 28px; }
-  .dashboard-header { padding: 0 16px; }
-  .user-menu div:not(.avatar) { display: none; }
-  .dashboard-content { padding: 32px 16px; }
-  .dashboard-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 390px) {
